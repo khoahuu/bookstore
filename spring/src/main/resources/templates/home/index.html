@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Quản Lý Sách</title>
+    <th:block th:replace="~{layout::link-css}"></th:block>
+    <th:block th:replace="~{layout::custom-css}"></th:block>
+</head>
+<body>
+<th:block th:replace="~{layout::header}"></th:block>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <h1 class="display-4">📚 Ứng Dụng Quản Lý Sách</h1>
+            <p class="lead text-muted">Hệ thống quản lý thư viện sách trực tuyến</p>
+            <hr class="my-4">
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title">📖</h2>
+                    <h5 class="card-title">Danh Sách Sách</h5>
+                    <p class="card-text">Xem tất cả sách trong thư viện</p>
+                    <a href="/books" class="btn btn-primary">Xem Danh Sách</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title">➕</h2>
+                    <h5 class="card-title">Thêm Sách Mới</h5>
+                    <p class="card-text">Thêm sách mới vào thư viện</p>
+                    <a href="/books/add" class="btn btn-success">Thêm Sách</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title">🔍</h2>
+                    <h5 class="card-title">Tìm Kiếm</h5>
+                    <p class="card-text">Tìm kiếm sách theo tiêu chí</p>
+                    <a href="/books" class="btn btn-info text-white">Tìm Kiếm</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="alert alert-info" role="alert">
+                <h4 class="alert-heading">👋 Chào mừng!</h4>
+                <p>Đây là ứng dụng quản lý sách được xây dựng bằng <strong>Spring Boot Framework</strong>.</p>
+                <hr>
+                <p class="mb-0">Phát triển bởi sinh viên HUTECH - Khoa Công Nghệ Thông Tin</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{layout::footer}"></th:block>
+</body>
+</html>

@@ -61,6 +61,9 @@ public class User implements UserDetails {
     @Pattern(regexp = "^[0-9]*$", message = "Phone must be number")
     private String phone;
 
+    @Column(name = "full_name", length = 100)
+    private String fullName;
+
     @Column(name = "provider", length = 50)
     private String provider;
 

@@ -1,16 +1,17 @@
 package fit.hutech.spring.services;
 
-import fit.hutech.spring.entities.Book;
-import fit.hutech.spring.repositories.IBookRepository;
-import jakarta.validation.constraints.NotNull;
-import lombok.RequiredArgsConstructor;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import fit.hutech.spring.entities.Book;
+import fit.hutech.spring.repositories.IBookRepository;
+import jakarta.validation.constraints.NotNull;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
@@ -43,5 +44,9 @@ public class BookService {
 
     public void deleteBookById(Long id) {
         bookRepository.deleteById(id);
+    }
+
+    public List<Book> searchBook(String keyword) {
+        return bookRepository.searchBook(keyword);
     }
 }

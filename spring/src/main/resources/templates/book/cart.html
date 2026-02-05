@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng</title>
+    <th:block th:replace="~{layout::link-css}"></th:block>
+    <th:block th:replace="~{layout::custom-css}"></th:block>
+</head>
+<body>
+<th:block th:replace="~{layout::header}"></th:block>
+
+<div class="container mt-4">
+    <h2>🛒 Giỏ Hàng Của Bạn</h2>
+    
+    <div th:if="${not #lists.isEmpty(cart.cartItems)}">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID Sách</th>
+                        <th>Tên Sách</th>
+                        <th>Số Lượng</th>
+                        <th>Giá</th>
+                        <th>Tổng</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${cart.cartItems}">
+                        <td th:text="${item.getBookId()}"></td>
+                        <td th:text="${item.getBookName()}"></td>
+                        <td>
+                            <input type="number" min="1"
+                                   th:value="${item.getQuantity()}"
+                                   th:attr="data-id=${item.getBookId()}"
+                                   class="form-control quantity" style="width: 80px;">
+                        </td>
+                        <td th:text="${#numbers.formatCurrency(item.getPrice())}"></td>
+                        <td th:text="${#numbers.formatCurrency(item.getPrice() * item.getQuantity())}"></td>
+                        <td>
+                            <a class="btn btn-sm btn-danger"
+                               th:href="@{/cart/removeFromCart/{id}(id=${item.getBookId()})}">
+                                🗑️ Xóa
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-6 offset-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Tổng số lượng: <span th:text="${totalQuantity}"></span></h5>
+                        <h4>Tổng tiền: <span class="text-success" 
+                            th:text="${#numbers.formatCurrency(totalPrice)}"></span></h4>
+                        <hr>
+                        <div class="d-grid gap-2">
+                            <a href="/books" class="btn btn-secondary">◀ Tiếp tục mua sắm</a>
+                            <a href="/cart/clearCart" class="btn btn-warning"
+                               onclick="return confirm('Xóa toàn bộ giỏ hàng?')">
+                                🗑️ Xóa giỏ hàng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:if="${#lists.isEmpty(cart.cartItems)}" class="alert alert-info mt-4">
+        <h4 class="alert-heading">📭 Giỏ hàng trống</h4>
+        <p>Bạn chưa có sản phẩm nào trong giỏ hàng.</p>
+        <hr>
+        <a href="/books" class="btn btn-primary">🛍️ Mua sắm ngay</a>
+    </div>
+</div>
+
+<th:block th:replace="~{layout::footer}"></th:block>
+
+<script>
+$(document).ready(function () {
+    $('.quantity').change(function () {
+        let quantity = $(this).val();
+        let id = $(this).attr('data-id');
+        $.ajax({
+            url: '/cart/updateCart/' + id + '/' + quantity,
+            type: 'GET',
+            success: function () {
+                location.reload();
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>
